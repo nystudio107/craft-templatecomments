@@ -18,7 +18,6 @@ use craft\web\View;
 use nystudio107\templatecomments\models\Settings;
 use nystudio107\templatecomments\web\twig\CommentsTwigExtension;
 use nystudio107\templatecomments\web\twig\CommentTemplateLoader;
-use nystudio107\templatecomments\web\twig\TemplateCommentsParser;
 use Twig\Loader\LoaderInterface;
 use yii\base\Event;
 
@@ -217,7 +216,6 @@ class TemplateComments extends Plugin
                     $twig = $view->getTwig();
                     if ($this->enabledForTemplate($event->template)) {
                         $twig->setLoader(new CommentTemplateLoader($view));
-                        $twig->setParser(new TemplateCommentsParser($twig));
                     }
                 }
             );

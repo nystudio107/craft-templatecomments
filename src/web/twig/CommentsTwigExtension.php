@@ -11,6 +11,7 @@
 namespace nystudio107\templatecomments\web\twig;
 
 use nystudio107\templatecomments\TemplateComments;
+use nystudio107\templatecomments\web\twig\nodevisitors\CommentsNodeVisitor;
 use nystudio107\templatecomments\web\twig\tokenparsers\CommentBlockTokenParser;
 use nystudio107\templatecomments\web\twig\tokenparsers\CommentsTokenParser;
 use Twig\Environment;
@@ -43,6 +44,20 @@ class CommentsTwigExtension extends AbstractExtension
     {
         return [
             new TwigFunction('source', [$this, 'originalSource'], ['needs_environment' => true, 'is_safe' => ['all']]),
+        ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function getNodeVisitors(): array
+    {
+        if (!TemplateComments::$settings->templateCommentsEnabled) {
+            return [];
+        }
+
+        return [
+            new CommentsNodeVisitor(),
         ];
     }
 
